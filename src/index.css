@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #081a32;
+  --color-navy-light: #203e6d;
+  --color-gold: #c6a574;
+  --color-gold-muted: #b89563;
+  --color-off-white: #f5f3ef;
+  --color-ink-muted: #5c6578;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-off-white font-sans text-navy antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 6.25rem;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-navy;
+  }
+}
